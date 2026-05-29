@@ -1,0 +1,1533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Dr. Tarun's Star Dental Clinic | Premium Dentist & RCT Specialist in Hisar</title>
+<meta name="description" content="Dr. Tarun's Star Dental Clinic — advanced RCT, implants, smile makeovers, 24-hour emergency dentistry in Hisar, Haryana."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800;900&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+/* ═══════════ DESIGN TOKENS ═══════════ */
+:root {
+  --bg:       #03080a;
+  --bg1:      #060f12;
+  --bg2:      #0a1c22;
+  --s1:       #0e2530;
+  --s2:       #122b38;
+  --teal:     #0fffc1;
+  --teal2:    #00d4a0;
+  --teal3:    #009b77;
+  --gold:     #f7c948;
+  --red:      #ff4757;
+  --white:    #edfaf6;
+  --muted:    #486a74;
+  --line:     rgba(15,255,193,.10);
+  --r:        10px;
+  --r2:       18px;
+  --r3:       28px;
+  --shadow:   0 48px 140px rgba(0,0,0,.7);
+  --gshadow:  0 0 80px rgba(15,255,193,.18);
+  --f-d:      'Syne', sans-serif;
+  --f-m:      'Space Mono', monospace;
+  --f-b:      'Inter', sans-serif;
+}
+
+/* ═══════════ RESET ═══════════ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{
+  background:var(--bg);color:var(--white);
+  font-family:var(--f-b);line-height:1.65;
+  overflow-x:hidden;cursor:none;
+}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;border:none;background:none;outline:none;cursor:none}
+img{display:block;max-width:100%}
+::selection{background:rgba(15,255,193,.25);color:var(--teal)}
+
+/* ═══════════ CUSTOM CURSOR ═══════════ */
+#cur,#cur-r{
+  position:fixed;border-radius:50%;pointer-events:none;z-index:9999;
+  transform:translate(-50%,-50%);will-change:left,top;
+}
+#cur{width:10px;height:10px;background:var(--teal);mix-blend-mode:exclusion;transition:width .2s,height .2s,background .2s}
+#cur-r{
+  width:38px;height:38px;
+  border:1.5px solid rgba(15,255,193,.5);
+  transition:width .3s,height .3s,border-color .3s,transform .08s linear;
+}
+body.c-hover #cur{width:22px;height:22px;background:var(--gold)}
+body.c-hover #cur-r{width:58px;height:58px;border-color:rgba(247,201,72,.6)}
+body.c-click #cur{transform:translate(-50%,-50%) scale(.7)}
+
+/* ═══════════ SCROLL PROGRESS ═══════════ */
+#prog{
+  position:fixed;top:0;left:0;z-index:300;
+  width:100%;height:2px;
+  background:linear-gradient(90deg,var(--teal),var(--teal2),var(--gold));
+  transform:scaleX(0);transform-origin:left;
+  box-shadow:0 0 16px rgba(15,255,193,.6);
+}
+
+/* ═══════════ NOISE ═══════════ */
+body::after{
+  content:'';position:fixed;inset:0;z-index:1;pointer-events:none;
+  opacity:.025;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ═══════════ HEADER ═══════════ */
+.hdr{
+  position:fixed;top:18px;left:50%;z-index:200;
+  width:min(1240px,calc(100% - 32px));
+  transform:translateX(-50%);
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:12px 18px;
+  background:rgba(3,8,10,.78);
+  border:1px solid var(--line);border-radius:var(--r3);
+  backdrop-filter:blur(28px) saturate(180%);
+  box-shadow:0 24px 64px rgba(0,0,0,.5),inset 0 1px 0 rgba(15,255,193,.07);
+  transition:background .4s;
+}
+.hdr.scrolled{background:rgba(6,15,18,.92)}
+.brand{display:flex;align-items:center;gap:13px}
+.bmark{
+  width:42px;height:42px;border-radius:10px;
+  background:linear-gradient(135deg,var(--teal),var(--teal2));
+  display:grid;place-items:center;
+  font-family:var(--f-d);font-size:1.35rem;font-weight:900;color:#02070a;
+  box-shadow:0 0 24px rgba(15,255,193,.35),inset 0 1px 0 rgba(255,255,255,.2);
+}
+.btxt strong{display:block;font-family:var(--f-d);font-size:.9rem;font-weight:900;color:var(--white)}
+.btxt small{display:block;font-size:.65rem;font-weight:500;color:var(--muted);letter-spacing:.12em;text-transform:uppercase}
+.nav{display:flex;align-items:center;gap:26px}
+.nav a{
+  font-size:.8rem;font-weight:600;color:var(--muted);letter-spacing:.05em;text-transform:uppercase;
+  position:relative;transition:color .25s;
+}
+.nav a::after{content:'';position:absolute;bottom:-3px;left:0;width:0;height:1px;background:var(--teal);transition:width .3s}
+.nav a:hover{color:var(--white)}.nav a:hover::after{width:100%}
+
+/* Buttons */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  height:42px;padding:0 22px;border-radius:100px;
+  font-family:var(--f-d);font-size:.78rem;font-weight:800;
+  text-transform:uppercase;letter-spacing:.07em;
+  cursor:none;transition:all .28s cubic-bezier(.4,0,.2,1);
+  position:relative;overflow:hidden;
+}
+.btn::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(255,255,255,.12),transparent);
+  opacity:0;transition:opacity .3s;
+}
+.btn:hover::after{opacity:1}
+.btn-t{background:linear-gradient(135deg,var(--teal),var(--teal2));color:#02070a;box-shadow:0 0 28px rgba(15,255,193,.3)}
+.btn-t:hover{box-shadow:0 0 50px rgba(15,255,193,.55);transform:translateY(-2px) scale(1.02)}
+.btn-r{background:linear-gradient(135deg,var(--red),#ff2e45);color:#fff;box-shadow:0 0 24px rgba(255,71,87,.25)}
+.btn-r:hover{box-shadow:0 0 44px rgba(255,71,87,.5);transform:translateY(-2px)}
+.btn-o{border:1px solid rgba(15,255,193,.28);color:var(--teal)}
+.btn-o:hover{background:rgba(15,255,193,.08);border-color:var(--teal)}
+.btn-g{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:var(--white)}
+.btn-g:hover{background:rgba(255,255,255,.09)}
+.btn-lg{height:52px;padding:0 30px;font-size:.85rem;border-radius:var(--r2)}
+
+/* ═══════════ HERO ═══════════ */
+.hero{
+  position:relative;min-height:100svh;
+  display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:48px;
+  padding:160px max(28px,calc((100vw - 1240px)/2)) 100px;
+  overflow:hidden;isolation:isolate;
+}
+#glcanvas{
+  position:absolute;inset:0;width:100%;height:100%;
+  z-index:0;pointer-events:none;
+}
+.h-bg{
+  position:absolute;inset:0;z-index:-1;
+  background:
+    radial-gradient(ellipse 70% 55% at 72% 38%,rgba(15,255,193,.07),transparent 60%),
+    radial-gradient(ellipse 45% 40% at 18% 70%,rgba(0,212,160,.05),transparent 50%),
+    radial-gradient(ellipse 100% 60% at 50% 100%,rgba(15,255,193,.04),transparent 55%);
+}
+.h-grid{
+  position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:
+    linear-gradient(rgba(15,255,193,.035) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(15,255,193,.035) 1px,transparent 1px);
+  background-size:55px 55px;
+  mask-image:radial-gradient(ellipse 90% 75% at 50% 40%,black 20%,transparent 80%);
+}
+.h-copy{position:relative;z-index:10}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:9px;
+  margin-bottom:22px;padding:6px 15px;
+  background:rgba(15,255,193,.07);border:1px solid rgba(15,255,193,.2);border-radius:100px;
+  font-family:var(--f-m);font-size:.68rem;font-weight:700;color:var(--teal);letter-spacing:.14em;text-transform:uppercase;
+}
+.eyebrow-dot{
+  width:6px;height:6px;border-radius:50%;background:var(--teal);
+  box-shadow:0 0 10px var(--teal);animation:blink 2s infinite;
+}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+h1{
+  font-family:var(--f-d);
+  font-size:clamp(3.4rem,6.8vw,7.2rem);
+  font-weight:900;line-height:.88;letter-spacing:-.02em;
+  margin-bottom:28px;
+}
+.h1-a{
+  background:linear-gradient(135deg,var(--teal) 0%,var(--teal2) 50%,#00ffb3 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.h1-o{
+  -webkit-text-stroke:1.5px rgba(240,250,248,.22);
+  -webkit-text-fill-color:transparent;color:transparent;
+}
+.hlead{
+  max-width:500px;color:rgba(237,250,246,.6);
+  font-size:clamp(.95rem,1.8vw,1.1rem);font-weight:400;line-height:1.75;
+  margin-bottom:36px;
+}
+.h-btns{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:52px}
+.h-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:500px}
+.scard{
+  padding:16px 18px;
+  background:rgba(14,37,48,.85);border:1px solid var(--line);border-radius:var(--r2);
+  backdrop-filter:blur(14px);
+  position:relative;overflow:hidden;
+}
+.scard::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--teal),transparent);
+}
+.sval{
+  display:block;font-family:var(--f-d);font-size:1.85rem;font-weight:900;
+  color:var(--teal);line-height:1;margin-bottom:5px;
+}
+.slbl{
+  display:block;font-size:.68rem;font-weight:600;color:var(--muted);
+  text-transform:uppercase;letter-spacing:.09em;
+}
+
+/* Hero card */
+.h-right{position:relative;z-index:10}
+.hcard{
+  position:relative;padding:26px;
+  background:rgba(10,28,34,.9);
+  border:1px solid rgba(15,255,193,.18);border-radius:var(--r3);
+  backdrop-filter:blur(28px);
+  box-shadow:var(--shadow),0 0 0 1px rgba(15,255,193,.05);
+  transform-style:preserve-3d;
+  transition:transform .12s ease;
+}
+.hcard::before{
+  content:'';position:absolute;inset:-1px;z-index:-1;
+  border-radius:inherit;
+  background:linear-gradient(135deg,rgba(15,255,193,.12),transparent 40%,rgba(0,212,160,.08));
+  border-radius:var(--r3);
+}
+.hc-bar{
+  display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;
+}
+.hc-title{font-family:var(--f-m);font-size:.7rem;font-weight:700;color:var(--muted);letter-spacing:.12em;text-transform:uppercase}
+.live{
+  display:flex;align-items:center;gap:6px;
+  padding:4px 11px;border-radius:100px;
+  background:rgba(15,255,193,.09);border:1px solid rgba(15,255,193,.25);
+  font-family:var(--f-m);font-size:.64rem;font-weight:700;color:var(--teal);text-transform:uppercase;
+}
+.live::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--teal);animation:blink 1.4s infinite}
+
+/* 3D tooth CSS model */
+.toothbox{
+  height:270px;margin-bottom:20px;border-radius:16px;
+  background:linear-gradient(180deg,var(--s1) 0%,var(--bg2) 100%);
+  position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;
+}
+.toothbox-glow{
+  position:absolute;width:200px;height:200px;border-radius:50%;
+  background:radial-gradient(circle,rgba(15,255,193,.12),transparent 70%);
+  pointer-events:none;
+}
+.t3d{
+  width:90px;height:180px;position:relative;
+  transform-style:preserve-3d;
+  animation:tspin 9s linear infinite;
+}
+@keyframes tspin{from{transform:rotateY(0) rotateX(-8deg)}to{transform:rotateY(360deg) rotateX(-8deg)}}
+.t-crown{
+  position:absolute;top:0;left:8px;right:8px;height:96px;
+  background:linear-gradient(160deg,#f2faf8 0%,#d4ede9 40%,#b8ddd8 100%);
+  border-radius:42% 42% 28% 28%;
+  box-shadow:0 0 36px rgba(15,255,193,.25),inset 0 3px 10px rgba(255,255,255,.55),inset 0 -2px 6px rgba(0,0,0,.12);
+}
+.t-crown::after{
+  content:'';position:absolute;inset:12px 16px;
+  border-radius:35% 35% 22% 22%;
+  background:linear-gradient(160deg,rgba(255,255,255,.35),transparent 60%);
+}
+.t-neck{
+  position:absolute;top:88px;left:16px;right:16px;height:22px;
+  background:linear-gradient(180deg,#c8ddd9,#a8c8c2);
+}
+.t-r1{
+  position:absolute;top:108px;left:14px;width:22px;height:72px;
+  background:linear-gradient(180deg,#b8cec9,#78aaa2 70%,#5a9490);
+  border-radius:0 0 50% 50%;
+  transform:rotate(-7deg);transform-origin:top center;
+}
+.t-r2{
+  position:absolute;top:108px;right:14px;width:22px;height:72px;
+  background:linear-gradient(180deg,#b8cec9,#78aaa2 70%,#5a9490);
+  border-radius:0 0 50% 50%;
+  transform:rotate(7deg);transform-origin:top center;
+}
+.t-r3{
+  position:absolute;top:112px;left:34px;width:18px;height:60px;
+  background:linear-gradient(180deg,#c0d4ce,#80b0a8 70%);
+  border-radius:0 0 50% 50%;
+}
+.scanbeam{
+  position:absolute;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--teal) 30%,rgba(15,255,193,.9) 50%,var(--teal) 70%,transparent);
+  box-shadow:0 0 20px rgba(15,255,193,.7),0 0 40px rgba(15,255,193,.3);
+  animation:beam 3.5s ease-in-out infinite;
+}
+@keyframes beam{
+  0%{top:8%;opacity:.2}50%{top:88%;opacity:1}100%{top:8%;opacity:.2}
+}
+.pring{
+  position:absolute;border-radius:50%;
+  border:1px solid rgba(15,255,193,.12);
+  animation:pring 4s ease-in-out infinite;pointer-events:none;
+}
+.pring:nth-child(1){inset:15%;animation-delay:0s}
+.pring:nth-child(2){inset:6%;animation-delay:1.2s}
+.pring:nth-child(3){inset:-2%;animation-delay:2.4s}
+@keyframes pring{0%,100%{opacity:0;transform:scale(.85)}50%{opacity:.7;transform:scale(1.04)}}
+
+.mlist{display:grid;gap:10px}
+.mrow{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:10px 14px;
+  background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:var(--r);
+}
+.mlbl{font-size:.76rem;font-weight:500;color:var(--muted)}
+.mbar{flex:1;height:3px;background:rgba(255,255,255,.07);border-radius:100px;overflow:hidden}
+.mbar-f{height:100%;border-radius:100px;background:linear-gradient(90deg,var(--teal),var(--teal2));box-shadow:0 0 8px rgba(15,255,193,.5)}
+.mval{font-family:var(--f-m);font-size:.78rem;font-weight:700;color:var(--teal);white-space:nowrap}
+
+.pills{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}
+.pill{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:7px 13px;
+  background:rgba(14,37,48,.95);border:1px solid var(--line);border-radius:100px;
+  font-size:.75rem;font-weight:600;color:var(--white);
+}
+.pdot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.pdot-t{background:var(--teal);box-shadow:0 0 8px rgba(15,255,193,.5);animation:blink 2s infinite}
+.pdot-g{background:var(--gold);box-shadow:0 0 8px rgba(247,201,72,.5);animation:blink 2.5s .4s infinite}
+.pdot-r{background:var(--red);box-shadow:0 0 8px rgba(255,71,87,.5);animation:blink 3s .8s infinite}
+
+/* Scene selector pills */
+.scenectl{
+  position:fixed;right:20px;top:50%;z-index:100;
+  transform:translateY(-50%);display:grid;gap:6px;
+}
+.sbtn{
+  width:62px;padding:8px 4px;
+  background:rgba(3,8,10,.82);border:1px solid var(--line);border-radius:var(--r);
+  font-family:var(--f-m);font-size:.58rem;font-weight:700;color:var(--muted);
+  text-align:center;text-transform:uppercase;letter-spacing:.07em;line-height:1.4;
+  backdrop-filter:blur(12px);cursor:none;transition:all .3s;
+}
+.sbtn.active{background:rgba(15,255,193,.1);border-color:rgba(15,255,193,.3);color:var(--teal);box-shadow:0 0 18px rgba(15,255,193,.12)}
+.sbtn:hover{color:var(--white)}
+
+/* ═══════════ QUICK STRIP ═══════════ */
+.qstrip{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+}
+.qi{
+  display:flex;align-items:center;gap:16px;
+  padding:22px max(28px,calc((100vw - 1240px)/2 + 28px));
+  border-right:1px solid var(--line);transition:background .3s;
+}
+.qi:last-child{border-right:none}
+.qi:hover{background:var(--s1)}
+.qi-ico{
+  width:44px;height:44px;border-radius:10px;flex-shrink:0;
+  background:rgba(15,255,193,.07);border:1px solid rgba(15,255,193,.15);
+  display:grid;place-items:center;font-size:1.1rem;
+}
+.qi-l{font-size:.66rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:3px}
+.qi-v{font-family:var(--f-d);font-size:.9rem;font-weight:800;color:var(--white)}
+
+/* ═══════════ SHARED SECTION ═══════════ */
+.sec{padding:120px max(28px,calc((100vw - 1240px)/2))}
+.sh{margin-bottom:68px}
+.sh.c{text-align:center;display:flex;flex-direction:column;align-items:center}
+h2{
+  font-family:var(--f-d);font-size:clamp(2.3rem,4.8vw,4.8rem);
+  font-weight:900;line-height:.95;letter-spacing:-.02em;margin-bottom:20px;
+}
+h3{font-family:var(--f-d);font-size:1.3rem;font-weight:800;line-height:1.1;margin-bottom:12px}
+.sub{max-width:560px;color:rgba(237,250,246,.52);font-size:1rem;line-height:1.75}
+
+/* ═══════════ EXPERIENCE LAB ═══════════ */
+.lab-sec{
+  background:
+    radial-gradient(ellipse 55% 60% at 25% 50%,rgba(15,255,193,.05),transparent 60%),
+    var(--bg1);
+}
+.lshell{display:grid;grid-template-columns:260px 1fr;gap:20px;align-items:start}
+.ltabs{
+  background:var(--s1);border:1px solid var(--line);border-radius:var(--r2);padding:14px;
+  display:grid;gap:7px;
+}
+.ltab{
+  display:flex;align-items:center;gap:11px;
+  padding:13px 14px;border-radius:var(--r);
+  font-family:var(--f-d);font-size:.83rem;font-weight:800;
+  color:var(--muted);text-align:left;cursor:none;transition:all .28s;
+  border:1px solid transparent;
+}
+.ltab:hover{color:var(--white);background:rgba(255,255,255,.03)}
+.ltab.act{color:var(--teal);background:rgba(15,255,193,.07);border-color:rgba(15,255,193,.18)}
+.ltab-ico{
+  width:34px;height:34px;border-radius:8px;
+  background:rgba(255,255,255,.05);display:grid;place-items:center;font-size:.95rem;flex-shrink:0;
+  transition:background .3s;
+}
+.ltab.act .ltab-ico{background:rgba(15,255,193,.14)}
+.ldisp{
+  background:var(--s1);border:1px solid var(--line);border-radius:var(--r2);
+  padding:42px;min-height:400px;
+  display:flex;flex-direction:column;justify-content:center;
+  position:relative;overflow:hidden;
+  transform-style:preserve-3d;transition:transform .1s;
+}
+.ldisp::before{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse 60% 60% at var(--lx,50%) var(--ly,50%),rgba(15,255,193,.06),transparent 65%);
+}
+.lorb{position:absolute;right:-50px;bottom:-50px;width:260px;height:260px;pointer-events:none}
+.lorb span{
+  position:absolute;inset:0;border-radius:50%;
+  border:1px solid rgba(15,255,193,.12);animation:spin 9s linear infinite;
+}
+.lorb span:nth-child(2){inset:16%;animation-duration:14s;animation-direction:reverse}
+.lorb span:nth-child(3){inset:30%;animation-duration:19s}
+@keyframes spin{to{transform:rotate(360deg)}}
+.lkick{
+  font-family:var(--f-m);font-size:.7rem;font-weight:700;color:var(--teal);
+  text-transform:uppercase;letter-spacing:.13em;margin-bottom:14px;
+}
+.ltitle{margin-bottom:16px;transition:all .35s}
+.lbody{max-width:540px;color:rgba(237,250,246,.58);line-height:1.75;margin-bottom:30px}
+.lmetrics{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:30px}
+.lm{
+  display:flex;flex-direction:column;gap:4px;padding:14px 20px;
+  background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:var(--r);
+}
+.lmv{font-family:var(--f-d);font-size:1.3rem;font-weight:900;color:var(--teal)}
+.lml{font-size:.68rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+
+/* ═══════════ SERVICES ═══════════ */
+.svc-sec{background:var(--bg)}
+.sgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.svccard{
+  padding:30px 28px;
+  background:var(--s1);border:1px solid var(--line);border-radius:var(--r2);
+  position:relative;overflow:hidden;cursor:none;
+  transition:all .4s cubic-bezier(.2,.8,.2,1);
+  transform-style:preserve-3d;
+}
+.svccard::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(15,255,193,.07),transparent 50%);
+  opacity:0;transition:opacity .4s;
+}
+.svccard:hover{
+  border-color:rgba(15,255,193,.28);
+  box-shadow:0 28px 80px rgba(0,0,0,.5),0 0 40px rgba(15,255,193,.08);
+  transform:translateY(-6px) rotateX(2deg);
+}
+.svccard:hover::before{opacity:1}
+.s-ico{
+  width:54px;height:54px;border-radius:13px;
+  background:rgba(15,255,193,.08);border:1px solid rgba(15,255,193,.18);
+  display:grid;place-items:center;font-size:1.35rem;margin-bottom:22px;
+  transition:all .4s;
+}
+.svccard:hover .s-ico{transform:scale(1.1) rotate(4deg);background:rgba(15,255,193,.15);box-shadow:0 0 22px rgba(15,255,193,.25)}
+.svccard h3{margin-bottom:10px}
+.svccard p{color:rgba(237,250,246,.52);font-size:.88rem;line-height:1.65}
+.s-arr{
+  position:absolute;bottom:20px;right:20px;
+  width:30px;height:30px;border-radius:50%;
+  background:rgba(15,255,193,.08);border:1px solid rgba(15,255,193,.18);
+  display:grid;place-items:center;color:var(--teal);
+  opacity:0;transform:scale(.7);transition:all .3s;
+}
+.svccard:hover .s-arr{opacity:1;transform:scale(1)}
+
+/* ═══════════ AI CHAT ═══════════ */
+.ai-sec{
+  background:
+    radial-gradient(ellipse 55% 70% at 85% 50%,rgba(15,255,193,.05),transparent 58%),
+    var(--bg1);
+}
+.ai-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.ai-badge{
+  display:inline-flex;align-items:center;gap:8px;margin-bottom:20px;
+  padding:5px 14px;border-radius:100px;
+  background:rgba(247,201,72,.08);border:1px solid rgba(247,201,72,.2);
+  font-family:var(--f-m);font-size:.67rem;font-weight:700;color:var(--gold);letter-spacing:.1em;text-transform:uppercase;
+}
+.chatbox{
+  background:var(--s1);border:1px solid var(--line);border-radius:var(--r2);
+  overflow:hidden;
+}
+.cbar{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:13px 18px;background:var(--s2);border-bottom:1px solid var(--line);
+}
+.cbar-n{font-family:var(--f-m);font-size:.72rem;font-weight:700;color:var(--muted);letter-spacing:.1em;text-transform:uppercase}
+.cbar-s{display:flex;align-items:center;gap:6px;font-size:.7rem;color:var(--teal)}
+.cbar-s::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--teal);animation:blink 1.6s infinite}
+.cmsgs{padding:22px;display:grid;gap:12px;min-height:230px}
+.cmsg{max-width:90%;padding:11px 15px;border-radius:13px;font-size:.85rem;line-height:1.6}
+.cmsg.u{
+  margin-left:auto;
+  background:rgba(15,255,193,.1);border:1px solid rgba(15,255,193,.18);color:var(--white);
+  border-bottom-right-radius:3px;
+}
+.cmsg.b{
+  background:var(--s2);border:1px solid var(--line);color:rgba(237,250,246,.78);
+  border-bottom-left-radius:3px;
+}
+.ctyping{
+  display:flex;align-items:center;gap:5px;
+  padding:11px 15px;background:var(--s2);border:1px solid var(--line);
+  border-radius:13px;border-bottom-left-radius:3px;width:fit-content;
+}
+.tdot{
+  width:6px;height:6px;border-radius:50%;background:var(--teal);
+  animation:tbounce 1.2s ease-in-out infinite;
+}
+.tdot:nth-child(2){animation-delay:.2s}.tdot:nth-child(3){animation-delay:.4s}
+@keyframes tbounce{0%,80%,100%{transform:translateY(0)}40%{transform:translateY(-7px)}}
+.cchips{display:flex;flex-wrap:wrap;gap:7px;padding:14px 20px;border-top:1px solid var(--line)}
+.cchip{
+  padding:5px 13px;border-radius:100px;
+  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);
+  font-size:.75rem;font-weight:600;color:var(--muted);cursor:none;transition:all .28s;
+}
+.cchip:hover{background:rgba(15,255,193,.08);border-color:rgba(15,255,193,.28);color:var(--teal)}
+
+/* ═══════════ SMILE PREVIEW ═══════════ */
+.smile-sec{
+  background:var(--bg);
+  display:grid;grid-template-columns:.95fr 1fr;gap:60px;align-items:center;
+}
+.sdev{
+  padding:22px;
+  background:var(--s1);border:1px solid var(--line);border-radius:var(--r2);
+  box-shadow:var(--shadow);position:relative;overflow:hidden;
+}
+.sdev::before{
+  content:'';position:absolute;inset:20px;z-index:-1;border-radius:14px;
+  background:rgba(15,255,193,.1);filter:blur(50px);transform:translateY(20px);
+}
+.sframe{
+  position:relative;height:320px;border-radius:14px;overflow:hidden;
+  background:var(--bg2);margin-bottom:18px;user-select:none;
+}
+.sbf,.sba{position:absolute;inset:0}
+.sbf{
+  background:
+    radial-gradient(ellipse 48% 36% at 50% 37%,#f5e0d0 0 11%,transparent 12%),
+    radial-gradient(ellipse 38% 20% at 50% 51%,#ede5ce 0 7%,transparent 8%),
+    repeating-linear-gradient(90deg,transparent 0 8.4%,rgba(15,255,193,.1) 8.5% 9.1%,transparent 9.2% 17.5%),
+    radial-gradient(ellipse 58% 32% at 50% 55%,#e8d8b8 0 26%,transparent 27%),
+    linear-gradient(170deg,#1a4f5c 0%,#071318 55%,#030810 100%);
+}
+.sba{
+  clip-path:inset(0 0 0 var(--split,50%));
+  filter:brightness(1.42) saturate(.75) contrast(1.08);
+}
+.sdiv{
+  position:absolute;top:0;bottom:0;
+  left:var(--split,50%);width:3px;transform:translateX(-50%);
+  background:linear-gradient(180deg,var(--teal),var(--teal2));
+  box-shadow:0 0 18px rgba(15,255,193,.7);
+  display:flex;align-items:center;justify-content:center;
+  cursor:ew-resize;z-index:10;
+}
+.shandle{
+  width:34px;height:34px;border-radius:50%;
+  background:var(--teal);box-shadow:0 0 18px rgba(15,255,193,.7);
+  display:flex;align-items:center;justify-content:center;
+  color:#02070a;font-size:1rem;font-weight:900;
+}
+.slbl{
+  display:flex;justify-content:space-between;
+  font-size:.75rem;font-weight:700;color:var(--muted);margin-bottom:8px;
+}
+.slbl span:last-child{color:var(--teal)}
+input[type=range].sslider{
+  width:100%;height:3px;-webkit-appearance:none;appearance:none;
+  border-radius:100px;cursor:ew-resize;
+  background:linear-gradient(90deg,var(--teal) 0%,var(--teal) var(--split,50%),rgba(255,255,255,.08) var(--split,50%));
+}
+input[type=range].sslider::-webkit-slider-thumb{
+  -webkit-appearance:none;width:18px;height:18px;border-radius:50%;
+  background:var(--teal);box-shadow:0 0 10px rgba(15,255,193,.6);cursor:ew-resize;
+}
+
+/* ═══════════ EMERGENCY ═══════════ */
+.emg-sec{
+  background:
+    radial-gradient(ellipse 48% 68% at 18% 50%,rgba(255,71,87,.06),transparent 55%),
+    var(--bg1);
+  display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;
+}
+.emg-list{display:grid;gap:11px}
+.ebadge{
+  display:flex;align-items:center;gap:14px;
+  padding:17px 19px;
+  background:rgba(255,71,87,.05);border:1px solid rgba(255,71,87,.14);border-radius:var(--r);
+  transition:all .3s;
+}
+.ebadge:hover{background:rgba(255,71,87,.1);border-color:rgba(255,71,87,.28);transform:translateX(8px)}
+.edot{
+  width:9px;height:9px;border-radius:50%;flex-shrink:0;
+  background:var(--red);box-shadow:0 0 9px rgba(255,71,87,.5);animation:blink 2.2s infinite;
+}
+.ebadge span{font-size:.88rem;font-weight:500;color:rgba(237,250,246,.78)}
+
+/* ═══════════ DOCTOR ═══════════ */
+.doc-sec{
+  background:var(--bg);
+  display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:center;
+}
+.dcard{
+  padding:36px;
+  background:var(--s1);border:1px solid var(--line);border-radius:var(--r2);
+  position:relative;overflow:hidden;
+}
+.dcard::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2.5px;
+  background:linear-gradient(90deg,var(--teal),var(--teal2),var(--gold));
+}
+.dav{
+  width:78px;height:78px;border-radius:18px;margin-bottom:24px;
+  background:linear-gradient(135deg,var(--teal),var(--teal2));
+  display:grid;place-items:center;
+  font-family:var(--f-d);font-size:1.75rem;font-weight:900;color:#02070a;
+  box-shadow:0 0 28px rgba(15,255,193,.28);
+}
+.drole{
+  font-family:var(--f-m);font-size:.68rem;font-weight:700;color:var(--teal);
+  text-transform:uppercase;letter-spacing:.12em;margin-bottom:10px;
+}
+.dname{font-family:var(--f-d);font-size:2.2rem;font-weight:900;margin-bottom:14px}
+.ddesc{color:rgba(237,250,246,.58);font-size:.9rem;line-height:1.72;margin-bottom:22px}
+.dtags{display:flex;flex-wrap:wrap;gap:7px}
+.dtag{
+  padding:4px 11px;border-radius:100px;
+  background:rgba(15,255,193,.08);border:1px solid rgba(15,255,193,.18);
+  font-size:.68rem;font-weight:700;color:var(--teal);text-transform:uppercase;letter-spacing:.07em;
+}
+.rcard{
+  padding:36px;
+  background:linear-gradient(135deg,var(--s1),var(--s2));
+  border:1px solid var(--line);border-radius:var(--r2);
+  text-align:center;display:flex;flex-direction:column;align-items:center;gap:16px;
+}
+.rbig{
+  font-family:var(--f-d);font-size:5.5rem;font-weight:900;line-height:1;
+  background:linear-gradient(135deg,var(--teal),var(--gold));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.rstars{font-size:1.4rem;letter-spacing:3px}
+.rtext{color:rgba(237,250,246,.55);max-width:230px;line-height:1.65;font-size:.88rem}
+
+/* ═══════════ APPOINTMENT ═══════════ */
+.apt-sec{
+  background:
+    radial-gradient(ellipse 58% 55% at 50% 0%,rgba(15,255,193,.06),transparent 55%),
+    var(--bg1);
+}
+.bform{
+  display:grid;grid-template-columns:1fr 1fr;gap:16px;
+  max-width:840px;margin:0 auto;
+  padding:38px;
+  background:var(--s1);border:1px solid var(--line);border-radius:var(--r2);
+  box-shadow:var(--shadow);position:relative;overflow:hidden;
+}
+.bform::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--teal),var(--teal2),var(--gold));
+}
+label{
+  display:grid;gap:7px;
+  font-family:var(--f-m);font-size:.64rem;font-weight:700;
+  color:var(--muted);text-transform:uppercase;letter-spacing:.11em;
+}
+label.wide{grid-column:1/-1}
+input,select,textarea{
+  width:100%;padding:13px 15px;
+  background:rgba(255,255,255,.03);
+  border:1px solid var(--line);border-radius:var(--r);
+  color:var(--white);font-family:var(--f-b);font-size:.88rem;
+  transition:all .28s;
+}
+input:focus,select:focus,textarea:focus{
+  border-color:rgba(15,255,193,.38);
+  box-shadow:0 0 0 4px rgba(15,255,193,.07);
+  background:rgba(15,255,193,.03);
+}
+select option{background:var(--s2);color:var(--white)}
+textarea{min-height:110px;resize:vertical}
+.fstatus{
+  grid-column:1/-1;
+  font-size:.85rem;font-weight:600;color:var(--teal);
+  padding:12px 15px;border-radius:var(--r);
+  background:rgba(15,255,193,.07);border:1px solid rgba(15,255,193,.18);
+  display:none;
+}
+.fstatus.show{display:block}
+
+/* ═══════════ CONTACT ═══════════ */
+.cta-sec{
+  background:var(--bg);
+  display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;
+}
+.ctcard{
+  padding:34px;
+  background:var(--s1);border:1px solid var(--line);border-radius:var(--r2);
+}
+.crows{display:grid;gap:10px;margin-bottom:24px}
+.crow{
+  display:flex;align-items:center;gap:13px;
+  padding:13px 15px;background:rgba(255,255,255,.025);
+  border:1px solid var(--line);border-radius:var(--r);font-size:.88rem;
+  color:rgba(237,250,246,.75);
+}
+.crow-i{
+  width:35px;height:35px;border-radius:8px;flex-shrink:0;
+  background:rgba(15,255,193,.07);border:1px solid rgba(15,255,193,.15);
+  display:grid;place-items:center;font-size:.95rem;
+}
+
+/* ═══════════ FOOTER ═══════════ */
+.foot{
+  background:var(--bg1);border-top:1px solid var(--line);
+  padding:28px max(28px,calc((100vw - 1240px)/2));
+  display:flex;align-items:center;justify-content:space-between;gap:20px;
+}
+.foot-b{font-family:var(--f-d);font-size:.88rem;font-weight:900;color:var(--white)}
+.foot-c{font-size:.72rem;color:var(--muted)}
+
+/* ═══════════ REVEAL ═══════════ */
+[data-rev]{
+  opacity:0;transform:translateY(30px);
+  transition:opacity .85s cubic-bezier(.22,1,.36,1),transform .85s cubic-bezier(.22,1,.36,1);
+}
+[data-rev].vis{opacity:1;transform:none}
+[data-rev][data-d="1"]{transition-delay:.1s}
+[data-rev][data-d="2"]{transition-delay:.2s}
+[data-rev][data-d="3"]{transition-delay:.3s}
+[data-rev][data-d="4"]{transition-delay:.4s}
+[data-rev][data-d="5"]{transition-delay:.5s}
+
+/* ═══════════ GLINT ═══════════ */
+.glint{position:relative;overflow:hidden}
+.glint::after{
+  content:'';position:absolute;top:-60%;left:-80%;
+  width:50%;height:220%;
+  background:linear-gradient(110deg,transparent 20%,rgba(255,255,255,.055) 45%,rgba(255,255,255,.075) 50%,rgba(255,255,255,.055) 55%,transparent 80%);
+  transform:skewX(-22deg);transition:left .75s ease;
+}
+.glint:hover::after{left:130%}
+
+/* ═══════════ RESPONSIVE ═══════════ */
+@media(max-width:1020px){
+  .hero,.ai-grid,.smile-sec,.emg-sec,.doc-sec,.cta-sec{grid-template-columns:1fr}
+  .hero{padding-top:130px}
+  .lshell{grid-template-columns:1fr}
+  .ltabs{grid-template-columns:repeat(2,1fr)}
+  .sgrid{grid-template-columns:repeat(2,1fr)}
+  .qstrip{grid-template-columns:1fr}
+  .qi{border-right:none;border-bottom:1px solid var(--line)}
+  .qi:last-child{border-bottom:none}
+  .scenectl{display:none}
+}
+@media(max-width:640px){
+  .nav,.hdr-cta{display:none}
+  .sgrid{grid-template-columns:1fr}
+  .bform{grid-template-columns:1fr;padding:24px}
+  h1{font-size:3rem}h2{font-size:2.1rem}
+  .sec{padding:80px 20px}
+  .hdr{top:10px;padding:10px 14px}
+  .h-stats{grid-template-columns:1fr 1fr}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    transition-duration:.01ms!important;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- Custom cursor -->
+<div id="cur"></div>
+<div id="cur-r"></div>
+<!-- Progress -->
+<div id="prog"></div>
+
+<!-- Scene controls -->
+<div class="scenectl">
+  <button class="sbtn active" data-sc="scan" type="button">Scan<br>Mode</button>
+  <button class="sbtn" data-sc="implant" type="button">Implant<br>View</button>
+  <button class="sbtn" data-sc="smile" type="button">Smile<br>Arc</button>
+</div>
+
+<!-- ══════════════ HEADER ══════════════ -->
+<header class="hdr" data-rev>
+  <a class="brand" href="#home" aria-label="Star Dental home">
+    <div class="bmark">S</div>
+    <div class="btxt">
+      <strong>Star Dental Clinic</strong>
+      <small>Dr. Tarun's Dental Care</small>
+    </div>
+  </a>
+  <nav class="nav" aria-label="Primary">
+    <a href="#experience">Lab</a>
+    <a href="#services">Services</a>
+    <a href="#ai-care">AI</a>
+    <a href="#doctor">Doctor</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <a class="btn btn-t hdr-cta glint" href="#appointment" style="height:38px;padding:0 18px;font-size:.75rem">Book Visit →</a>
+</header>
+
+<main>
+<!-- ══════════════ HERO ══════════════ -->
+<section class="hero" id="home">
+  <canvas id="glcanvas" aria-hidden="true"></canvas>
+  <div class="h-bg"></div>
+  <div class="h-grid"></div>
+
+  <div class="h-copy">
+    <div class="eyebrow" data-rev><span class="eyebrow-dot"></span>Open 24 Hours · Old Court Complex, Hisar</div>
+    <h1 data-rev data-d="1">
+      <span class="h1-o">Next</span><br>
+      <span class="h1-a">Gen</span> Dental<br>
+      Precision<span class="h1-a">.</span>
+    </h1>
+    <p class="hlead" data-rev data-d="2">Dr. Tarun's Star Dental Clinic — multi-specialty advanced dentistry focused on RCT, implants, smile design, pediatric care, and 24-hour emergency support in Hisar.</p>
+    <div class="h-btns" data-rev data-d="3">
+      <a class="btn btn-t btn-lg glint" href="#appointment">Book Appointment →</a>
+      <a class="btn btn-r btn-lg" href="#emergency">🚨 Emergency</a>
+      <a class="btn btn-g btn-lg" href="#services">All Services</a>
+    </div>
+    <div class="h-stats" data-rev data-d="4">
+      <div class="scard"><span class="sval" data-cnt="13" data-sfx="+">0</span><span class="slbl">Yrs Experience</span></div>
+      <div class="scard"><span class="sval" data-cnt="98" data-sfx="%">0</span><span class="slbl">Comfort Score</span></div>
+      <div class="scard"><span class="sval">4.9★</span><span class="slbl">Patient Rating</span></div>
+    </div>
+  </div>
+
+  <div class="h-right" data-rev data-d="2">
+    <div class="hcard" id="scanCard">
+      <div class="hc-bar">
+        <span class="hc-title">AI Dental Scan</span>
+        <div class="live">Live</div>
+      </div>
+      <div class="toothbox">
+        <div class="toothbox-glow"></div>
+        <div class="pring"></div><div class="pring"></div><div class="pring"></div>
+        <div class="t3d">
+          <div class="t-crown"></div>
+          <div class="t-neck"></div>
+          <div class="t-r1"></div>
+          <div class="t-r2"></div>
+          <div class="t-r3"></div>
+        </div>
+        <div class="scanbeam"></div>
+      </div>
+      <div class="mlist">
+        <div class="mrow">
+          <span class="mlbl">Comfort Protocol</span>
+          <div class="mbar"><div class="mbar-f" style="width:96%"></div></div>
+          <span class="mval">96%</span>
+        </div>
+        <div class="mrow">
+          <span class="mlbl">Sterilization</span>
+          <div class="mbar"><div class="mbar-f" style="width:100%"></div></div>
+          <span class="mval">Strict</span>
+        </div>
+        <div class="mrow">
+          <span class="mlbl">Experience</span>
+          <div class="mbar"><div class="mbar-f" style="width:87%"></div></div>
+          <span class="mval">13+ yrs</span>
+        </div>
+      </div>
+      <div class="pills">
+        <div class="pill"><div class="pdot pdot-t"></div>24/7 Emergency</div>
+        <div class="pill"><div class="pdot pdot-g"></div>RCT Specialist</div>
+        <div class="pill"><div class="pdot pdot-r"></div>Pain-Free</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ QUICK STRIP ══════════════ -->
+<div class="qstrip">
+  <div class="qi" data-rev><div class="qi-ico">📍</div><div><div class="qi-l">Location</div><div class="qi-v">DSS 37, Old Court Complex, Hisar</div></div></div>
+  <div class="qi" data-rev data-d="1"><div class="qi-ico">🕐</div><div><div class="qi-l">Hours</div><div class="qi-v">Open 24 Hours · 7 Days</div></div></div>
+  <div class="qi" data-rev data-d="2"><div class="qi-ico">⭐</div><div><div class="qi-l">Known For</div><div class="qi-v">RCT · Implants · Smile Design</div></div></div>
+</div>
+
+<!-- ══════════════ EXPERIENCE LAB ══════════════ -->
+<section class="sec lab-sec" id="experience">
+  <div class="sh" data-rev>
+    <div class="eyebrow"><span class="eyebrow-dot"></span>Interactive Treatment Lab</div>
+    <h2>Explore care pathways<br>in real time.</h2>
+    <p class="sub">Choose a treatment and the interface adapts with urgency levels, key benefits, and direct booking guidance.</p>
+  </div>
+  <div class="lshell" data-rev data-d="1">
+    <div class="ltabs" role="tablist">
+      <button class="ltab act" data-tx="rct" type="button"><div class="ltab-ico">🦷</div>Root Canal</button>
+      <button class="ltab" data-tx="implant" type="button"><div class="ltab-ico">🔩</div>Implants</button>
+      <button class="ltab" data-tx="smile" type="button"><div class="ltab-ico">✨</div>Smile Design</button>
+      <button class="ltab" data-tx="emergency" type="button"><div class="ltab-ico">🚨</div>Emergency</button>
+    </div>
+    <div class="ldisp" id="ldisp">
+      <div class="lorb"><span></span><span></span><span></span></div>
+      <p class="lkick" id="lkick">Pain control pathway</p>
+      <h3 class="ltitle" id="ltitle">Advanced Root Canal Treatment</h3>
+      <p class="lbody" id="lbody">Preserve the natural tooth with careful diagnosis, cleaning, shaping, sealing, and a comfort-focused follow-up built around your schedule and recovery needs.</p>
+      <div class="lmetrics">
+        <div class="lm"><span class="lmv" id="lm1">High</span><span class="lml">Tooth-saving priority</span></div>
+        <div class="lm"><span class="lmv" id="lm2">Low</span><span class="lml">Discomfort focus</span></div>
+        <div class="lm"><span class="lmv" id="lm3">1–2</span><span class="lml">Typical sessions</span></div>
+      </div>
+      <a class="btn btn-t glint" href="#appointment" id="lcta" style="width:fit-content">Book Root Canal Consult →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ SERVICES ══════════════ -->
+<section class="sec svc-sec" id="services">
+  <div class="sh c" data-rev>
+    <div class="eyebrow"><span class="eyebrow-dot"></span>Specialized Treatments</div>
+    <h2>Complete dental care<br>under one roof.</h2>
+    <p class="sub" style="text-align:center">Expert treatment for every dental need — delivered with precision and genuine care.</p>
+  </div>
+  <div class="sgrid">
+    <article class="svccard glint" data-rev data-d="1">
+      <div class="s-ico">🦷</div>
+      <h3>Root Canal Treatment</h3>
+      <p>Advanced rotary RCT with precise pain control to save your natural tooth and restore full function.</p>
+      <div class="s-arr">→</div>
+    </article>
+    <article class="svccard glint" data-rev data-d="2">
+      <div class="s-ico">🔩</div>
+      <h3>Dental Implants</h3>
+      <p>Titanium implant fixtures with bone support review, restoration planning, and lifetime maintenance guidance.</p>
+      <div class="s-arr">→</div>
+    </article>
+    <article class="svccard glint" data-rev data-d="3">
+      <div class="s-ico">✨</div>
+      <h3>Smile Makeovers</h3>
+      <p>Custom cosmetic planning — veneers, bonding, whitening, alignment — for balanced, camera-ready smiles.</p>
+      <div class="s-arr">→</div>
+    </article>
+    <article class="svccard glint" data-rev data-d="1">
+      <div class="s-ico">🚨</div>
+      <h3>Emergency Dentistry</h3>
+      <p>24-hour priority response for sudden pain, swelling, broken teeth, trauma, or any urgent dental need.</p>
+      <div class="s-arr">→</div>
+    </article>
+    <article class="svccard glint" data-rev data-d="2">
+      <div class="s-ico">👶</div>
+      <h3>Pediatric Care</h3>
+      <p>Gentle, fear-free dental visits for children with comfort-first techniques and child-friendly pacing.</p>
+      <div class="s-arr">→</div>
+    </article>
+    <article class="svccard glint" data-rev data-d="3">
+      <div class="s-ico">💎</div>
+      <h3>Teeth Whitening</h3>
+      <p>Professional in-clinic whitening — visibly brighter results with a clean, polished, natural look.</p>
+      <div class="s-arr">→</div>
+    </article>
+  </div>
+</section>
+
+<!-- ══════════════ AI CHAT ══════════════ -->
+<section class="sec ai-sec" id="ai-care">
+  <div class="ai-grid">
+    <div data-rev>
+      <div class="ai-badge">✦ AI-Enhanced Website</div>
+      <h2>Smart guidance before you reach the chair.</h2>
+      <p class="sub">An AI-style assistant guides patients toward the right service, explains urgency, and connects them directly to booking — without replacing a dentist's diagnosis.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:32px">
+        <a class="btn btn-t glint" href="#appointment">Book a Visit →</a>
+        <a class="btn btn-o" href="tel:+910000000000">Call Now</a>
+      </div>
+    </div>
+    <div data-rev data-d="2">
+      <div class="chatbox">
+        <div class="cbar">
+          <span class="cbar-n">Star Dental Assistant</span>
+          <span class="cbar-s">Online</span>
+        </div>
+        <div class="cmsgs" id="cmsgs">
+          <div class="cmsg b">Hi! I'm your dental care assistant. Tell me what's bothering you, or pick a topic below.</div>
+        </div>
+        <div class="cchips">
+          <button class="cchip" data-q="pain" type="button">🦷 Tooth Pain</button>
+          <button class="cchip" data-q="implant" type="button">🔩 Implants</button>
+          <button class="cchip" data-q="whitening" type="button">✨ Whitening</button>
+          <button class="cchip" data-q="kids" type="button">👶 Kids</button>
+          <button class="cchip" data-q="rct" type="button">Root Canal</button>
+          <button class="cchip" data-q="emergency" type="button">🚨 Emergency</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ SMILE PREVIEW ══════════════ -->
+<section class="sec smile-sec">
+  <div data-rev>
+    <div class="eyebrow"><span class="eyebrow-dot"></span>Smile Preview</div>
+    <h2>Imagine your smile transformation.</h2>
+    <p class="sub">Drag the slider to preview a whitening result. Visual concept only — not a clinical result or guarantee.</p>
+    <div style="margin-top:28px">
+      <a class="btn btn-t glint" href="#appointment">Book Smile Consult →</a>
+    </div>
+  </div>
+  <div data-rev data-d="2">
+    <div class="sdev">
+      <div class="sframe" id="sframe">
+        <div class="sbf"></div>
+        <div class="sba"></div>
+        <div class="sdiv" id="sdiv"><div class="shandle">⟺</div></div>
+      </div>
+      <div class="slbl"><span>Before</span><span>Whitening result</span><span>After</span></div>
+      <input class="sslider" id="sslider" type="range" min="5" max="95" value="50" aria-label="Smile brightness"/>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ EMERGENCY ══════════════ -->
+<section class="sec emg-sec" id="emergency">
+  <div data-rev>
+    <div class="eyebrow" style="background:rgba(255,71,87,.08);border-color:rgba(255,71,87,.2);color:var(--red)">🚨 Emergency Dental Care</div>
+    <h2>Open 24 hours.<br>Ready when<br>you need us.</h2>
+    <p class="sub">Don't wait. Severe pain, broken teeth, swelling, bleeding — Dr. Tarun's clinic is positioned for immediate emergency dental response in Hisar.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:32px">
+      <a class="btn btn-r btn-lg glint" href="tel:+910000000000">Call Emergency Line</a>
+      <a class="btn btn-o" href="#appointment">Book Urgent Visit</a>
+    </div>
+  </div>
+  <div data-rev data-d="2">
+    <div class="emg-list">
+      <div class="ebadge"><div class="edot"></div><span>Severe toothache or throbbing pain</span></div>
+      <div class="ebadge"><div class="edot"></div><span>Broken, chipped, or knocked-out tooth</span></div>
+      <div class="ebadge"><div class="edot"></div><span>Facial swelling or dental abscess</span></div>
+      <div class="ebadge"><div class="edot"></div><span>Lost filling, crown, or dental work</span></div>
+      <div class="ebadge"><div class="edot"></div><span>Bleeding gums or dental trauma</span></div>
+      <div class="ebadge"><div class="edot"></div><span>Unexplained jaw pain or sensitivity</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ DOCTOR ══════════════ -->
+<section class="sec doc-sec" id="doctor">
+  <div data-rev>
+    <div class="dcard glint">
+      <div class="dav">DT</div>
+      <div class="drole">Lead Dentist & Specialist</div>
+      <div class="dname">Dr. Tarun</div>
+      <p class="ddesc">Dedicated to root canal treatment, dental implants, smile makeovers, emergency care, and pediatric dentistry — built around a patient-first approach with painless techniques, strict sterilization, and a genuine commitment to long-term oral health.</p>
+      <div class="dtags">
+        <span class="dtag">RCT Expert</span>
+        <span class="dtag">Implants</span>
+        <span class="dtag">Smile Design</span>
+        <span class="dtag">13+ Years</span>
+        <span class="dtag">Emergency</span>
+        <span class="dtag">Pediatric</span>
+      </div>
+    </div>
+  </div>
+  <div data-rev data-d="2">
+    <div class="rcard">
+      <div class="rbig">4.9</div>
+      <div class="rstars">⭐⭐⭐⭐⭐</div>
+      <p class="rtext">Patient-rated dental care in Hisar — trusted for advanced treatment and a genuinely comfortable experience.</p>
+      <a class="btn btn-t glint" href="#appointment" style="margin-top:8px">Book Your Visit →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ APPOINTMENT ══════════════ -->
+<section class="sec apt-sec" id="appointment">
+  <div class="sh c" data-rev>
+    <div class="eyebrow"><span class="eyebrow-dot"></span>Book Appointment</div>
+    <h2>Start your visit request.</h2>
+    <p class="sub" style="text-align:center">Saved locally — can be connected to WhatsApp, Google Forms, or a clinic backend before launch.</p>
+  </div>
+  <form class="bform" data-rev data-d="1" id="bform" novalidate>
+    <label>Patient Name<input name="name" type="text" placeholder="Your full name" required/></label>
+    <label>Phone Number<input name="phone" type="tel" placeholder="Mobile number" required/></label>
+    <label>Treatment Needed
+      <select name="treatment" required>
+        <option value="">Choose a service</option>
+        <option>Emergency dental care</option>
+        <option>Root canal treatment</option>
+        <option>Dental implants</option>
+        <option>Smile makeover</option>
+        <option>Pediatric dentistry</option>
+        <option>Teeth whitening</option>
+        <option>General checkup</option>
+      </select>
+    </label>
+    <label>Preferred Timing
+      <select name="time" required>
+        <option value="">Choose timing</option>
+        <option>As soon as possible</option>
+        <option>Morning</option>
+        <option>Afternoon</option>
+        <option>Evening</option>
+        <option>Night emergency</option>
+      </select>
+    </label>
+    <label class="wide">Message<textarea name="message" placeholder="Describe your concern, pain, or treatment interest — the more detail the better." rows="4"></textarea></label>
+    <button class="btn btn-t btn-lg wide glint" type="submit" style="border-radius:var(--r);font-size:.88rem">Send Visit Request →</button>
+    <div class="fstatus" id="fstatus" role="status" aria-live="polite"></div>
+  </form>
+</section>
+
+<!-- ══════════════ CONTACT ══════════════ -->
+<section class="sec cta-sec" id="contact">
+  <div data-rev>
+    <div class="eyebrow"><span class="eyebrow-dot"></span>Contact</div>
+    <h2>Dr. Tarun's Star Dental Clinic</h2>
+    <p class="sub">Reach out for appointments, enquiries, or emergency support — we're open 24 hours, every day.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:28px">
+      <a class="btn btn-t glint" href="tel:+910000000000">📞 Call Clinic</a>
+      <a class="btn btn-o" href="mailto:clinic@example.com">✉ Email</a>
+      <a class="btn btn-g" href="#appointment">📅 Book Online</a>
+    </div>
+  </div>
+  <div data-rev data-d="2">
+    <div class="ctcard">
+      <div class="crows">
+        <div class="crow"><div class="crow-i">📍</div>DSS 37, Old Court Complex, Near Khalsa Petrol Pump, Fawara Chowk, Hisar, Haryana 125001</div>
+        <div class="crow"><div class="crow-i">🕐</div>Open 24 hours — including weekends and public holidays</div>
+        <div class="crow"><div class="crow-i">🦷</div>RCT · Implants · Smile Design · Emergency · Pediatric · Whitening</div>
+        <div class="crow"><div class="crow-i">⭐</div>4.9 rated — trusted by patients across Hisar for 13+ years</div>
+      </div>
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d55500!2d75.7218!3d29.1492!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x391232f56a7d5b3b!2sHisar%2C+Haryana!5e0!3m2!1sen!2sin!4v1"
+        width="100%" height="180" style="border:0;border-radius:var(--r);filter:invert(92%) hue-rotate(180deg) brightness(.95)"
+        loading="lazy" title="Star Dental Clinic location" aria-label="Map — Hisar, Haryana">
+      </iframe>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="foot-b">Dr. Tarun's Star Dental Clinic</div>
+  <div class="foot-c">Best Dentist & RCT Specialist in Hisar · Open 24 Hours</div>
+</footer>
+
+<!-- ══════════════ Three.js ══════════════ -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+<script>
+/* ════ CURSOR ════ */
+const cur=document.getElementById('cur'),curR=document.getElementById('cur-r');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{
+  mx=e.clientX;my=e.clientY;
+  cur.style.left=mx+'px';cur.style.top=my+'px';
+});
+document.addEventListener('mousedown',()=>document.body.classList.add('c-click'));
+document.addEventListener('mouseup',()=>document.body.classList.remove('c-click'));
+(function animCur(){
+  rx+=(mx-rx)*.11;ry+=(my-ry)*.11;
+  curR.style.left=rx+'px';curR.style.top=ry+'px';
+  requestAnimationFrame(animCur);
+})();
+document.querySelectorAll('a,button,.svccard,.hcard,.dcard,.ldisp').forEach(el=>{
+  el.addEventListener('mouseenter',()=>document.body.classList.add('c-hover'));
+  el.addEventListener('mouseleave',()=>document.body.classList.remove('c-hover'));
+});
+
+/* ════ PROGRESS ════ */
+const prog=document.getElementById('prog');
+window.addEventListener('scroll',()=>{
+  const s=window.scrollY/(document.documentElement.scrollHeight-window.innerHeight);
+  prog.style.transform=`scaleX(${Math.min(s,1)})`;
+  document.querySelector('.hdr').classList.toggle('scrolled',window.scrollY>60);
+},{passive:true});
+
+/* ════ THREE.JS SCENE ════ */
+(()=>{
+  const canvas=document.getElementById('glcanvas');
+  const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+  renderer.setClearColor(0,0);
+  const scene=new THREE.Scene();
+  const camera=new THREE.PerspectiveCamera(55,1,.1,1000);
+  camera.position.z=6;
+
+  let px=0,py=0;
+  document.addEventListener('mousemove',e=>{
+    px=(e.clientX/innerWidth-.5)*2;
+    py=(e.clientY/innerHeight-.5)*2;
+  });
+
+  /* ── Particle helix / cloud ── */
+  const N=2200;
+  const pos=new Float32Array(N*3),col=new Float32Array(N*3),sz=new Float32Array(N);
+  const C1=new THREE.Color(0x0fffc1),C2=new THREE.Color(0x00d4a0),C3=new THREE.Color(0xf7c948);
+  for(let i=0;i<N;i++){
+    const t=i/N,a=t*Math.PI*2*28,r=1.6+t*2.8;
+    if(i%3===0){/* helix strand 1 */
+      pos[i*3]=Math.cos(a)*r+(Math.random()-.5)*1.4;
+      pos[i*3+1]=(t-.5)*5.5;
+      pos[i*3+2]=(Math.random()-.5)*3.5-1.5;
+    }else if(i%3===1){/* helix strand 2 */
+      pos[i*3]=Math.cos(a+Math.PI)*r*.8+(Math.random()-.5)*1.2;
+      pos[i*3+1]=(t-.5)*5.5;
+      pos[i*3+2]=(Math.random()-.5)*3-.5;
+    }else{/* scattered cloud */
+      const phi=Math.random()*Math.PI*2,theta=Math.acos(2*Math.random()-1);
+      const rad=1.8+Math.random()*3.5;
+      pos[i*3]=Math.sin(theta)*Math.cos(phi)*rad;
+      pos[i*3+1]=Math.sin(theta)*Math.sin(phi)*rad*1.4;
+      pos[i*3+2]=Math.cos(theta)*rad-2;
+    }
+    sz[i]=Math.random()*2.2+.4;
+    const c=Math.random()<.65?C1:Math.random()<.5?C2:C3;
+    col[i*3]=c.r;col[i*3+1]=c.g;col[i*3+2]=c.b;
+  }
+  const pGeo=new THREE.BufferGeometry();
+  pGeo.setAttribute('position',new THREE.BufferAttribute(pos,3));
+  pGeo.setAttribute('color',new THREE.BufferAttribute(col,3));
+  pGeo.setAttribute('size',new THREE.BufferAttribute(sz,1));
+  const pMat=new THREE.PointsMaterial({
+    size:.032,vertexColors:true,transparent:true,opacity:.65,
+    sizeAttenuation:true,blending:THREE.AdditiveBlending,depthWrite:false,
+  });
+  const particles=new THREE.Points(pGeo,pMat);
+  scene.add(particles);
+
+  /* ── Floating 3D Tooth ── */
+  const tg=new THREE.Group();
+  const crownG=new THREE.SphereGeometry(.52,32,32);
+  crownG.scale(1,1.12,.88);
+  const crownM=new THREE.MeshStandardMaterial({
+    color:0xf0faf8,metalness:.08,roughness:.22,
+    emissive:0x0fffc1,emissiveIntensity:.03,
+  });
+  const crown=new THREE.Mesh(crownG,crownM);
+  crown.position.y=.28;tg.add(crown);
+
+  const neckG=new THREE.CylinderGeometry(.28,.22,.18,20);
+  const neckM=new THREE.MeshStandardMaterial({color:0xc0d8d4,metalness:.05,roughness:.4});
+  const neck=new THREE.Mesh(neckG,neckM);
+  neck.position.y=-.22;tg.add(neck);
+
+  const rootM=new THREE.MeshStandardMaterial({color:0xa8c8c2,metalness:.04,roughness:.55});
+  [[-0.22,-5],[-0.0,0],[.22,5]].forEach(([x,rz])=>{
+    const rG=new THREE.CylinderGeometry(.09,.04,.75,14);
+    const r=new THREE.Mesh(rG,rootM);
+    r.position.set(x,-.68,0);
+    r.rotation.z=rz*(Math.PI/180);
+    r.rotation.x=(Math.random()-.5)*.12;
+    tg.add(r);
+  });
+
+  /* glow ring */
+  const gRingG=new THREE.TorusGeometry(.78,.008,8,80);
+  const gRingM=new THREE.MeshBasicMaterial({color:0x0fffc1,transparent:true,opacity:.4});
+  const gRing=new THREE.Mesh(gRingG,gRingM);
+  gRing.rotation.x=Math.PI/2;tg.add(gRing);
+
+  /* scan beam plane */
+  const beamG=new THREE.PlaneGeometry(1.3,.012);
+  const beamM=new THREE.MeshBasicMaterial({
+    color:0x0fffc1,transparent:true,opacity:.85,
+    side:THREE.DoubleSide,blending:THREE.AdditiveBlending,depthWrite:false,
+  });
+  const beam=new THREE.Mesh(beamG,beamM);
+  beam.position.set(0,.8,0);tg.add(beam);
+
+  tg.position.set(2.5,0,-1.2);
+  scene.add(tg);
+
+  /* ── Wireframe implant ── */
+  const impG=new THREE.CylinderGeometry(.15,.1,1.1,12);
+  const impEdges=new THREE.EdgesGeometry(impG);
+  const impM=new THREE.LineBasicMaterial({color:0x0fffc1,transparent:true,opacity:.55});
+  const implant=new THREE.LineSegments(impEdges,impM);
+  implant.position.set(-2.8,-.3,-2);
+  scene.add(implant);
+
+  /* ── Orbit rings ── */
+  [1.4,2,2.7].forEach((r,i)=>{
+    const g=new THREE.TorusGeometry(r,.005,8,80);
+    const m=new THREE.MeshBasicMaterial({color:0x0fffc1,transparent:true,opacity:.08-i*.02});
+    const t=new THREE.Mesh(g,m);
+    t.rotation.x=Math.PI/2+i*.3;t.rotation.y=i*.5;
+    scene.add(t);
+  });
+
+  /* ── Lights ── */
+  scene.add(new THREE.AmbientLight(0xffffff,.5));
+  const tLight=new THREE.PointLight(0x0fffc1,2.5,9);
+  tLight.position.set(3,3,2);scene.add(tLight);
+  const gLight=new THREE.PointLight(0x00d4a0,1.8,7);
+  gLight.position.set(-4,0,1);scene.add(gLight);
+
+  /* ── Grid ── */
+  const grid=new THREE.GridHelper(12,20,0x0fffc1,0x0e2530);
+  grid.position.y=-2.8;
+  grid.material.opacity=.12;grid.material.transparent=true;
+  scene.add(grid);
+
+  /* ── Resize ── */
+  function resize(){
+    const w=canvas.clientWidth,h=canvas.clientHeight;
+    if(canvas.width!==w||canvas.height!==h){
+      renderer.setSize(w,h,false);
+      camera.aspect=w/h;camera.updateProjectionMatrix();
+    }
+  }
+
+  let beamY=.8,beamDir=1;
+  function animate(t=0){
+    requestAnimationFrame(animate);
+    resize();
+    const s=t*.001;
+
+    particles.rotation.y=s*.055+px*.14;
+    particles.rotation.x=py*.07;
+
+    tg.rotation.y=s*.52+px*.32;
+    tg.rotation.x=Math.sin(s*.35)*.14+py*.14;
+    gRing.material.opacity=.28+Math.sin(s*2.2)*.18;
+    gRing.scale.setScalar(1+Math.sin(s*1.6)*.07);
+
+    beamY+=beamDir*.022;
+    if(beamY>.82)beamDir=-1;
+    else if(beamY<-.82)beamDir=1;
+    beam.position.y=beamY;
+    beam.material.opacity=.5+Math.sin(s*4)*.38;
+
+    implant.rotation.y=s*.75;
+    implant.rotation.z=Math.sin(s*.4)*.2;
+    implant.position.x=-2.8+Math.sin(s*.45)*.32;
+
+    tLight.intensity=2.2+Math.sin(s*1.4)*.6;
+    grid.material.opacity=.09+Math.sin(s*.7)*.04;
+
+    renderer.render(scene,camera);
+  }
+  animate();
+
+  /* ── Scene buttons ── */
+  document.querySelectorAll('.sbtn').forEach(b=>{
+    b.addEventListener('click',()=>{
+      document.querySelectorAll('.sbtn').forEach(x=>x.classList.remove('active'));
+      b.classList.add('active');
+      const sc=b.dataset.sc;
+      if(sc==='smile'){tg.scale.setScalar(1.3);pMat.size=.038}
+      else if(sc==='implant'){tg.scale.setScalar(.85);implant.material.opacity=.9}
+      else{tg.scale.setScalar(1);pMat.size=.032;implant.material.opacity=.55}
+    });
+  });
+})();
+
+/* ════ REVEAL ════ */
+const revObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');revObs.unobserve(e.target)}});
+},{threshold:.09,rootMargin:'0px 0px -36px 0px'});
+document.querySelectorAll('[data-rev]').forEach(el=>revObs.observe(el));
+
+/* ════ COUNT UP ════ */
+const cntObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(!e.isIntersecting)return;
+    const el=e.target,tgt=+el.dataset.cnt,sfx=el.dataset.sfx||'',start=performance.now(),dur=1300;
+    (function upd(now){
+      const p=Math.min((now-start)/dur,1),v=1-Math.pow(1-p,3);
+      el.textContent=Math.round(tgt*v)+sfx;
+      if(p<1)requestAnimationFrame(upd);
+    })(start);
+    cntObs.unobserve(el);
+  });
+},{threshold:.85});
+document.querySelectorAll('[data-cnt]').forEach(el=>cntObs.observe(el));
+
+/* ════ CARD TILT ════ */
+document.querySelectorAll('.hcard,.svccard,.dcard,.rcard,.bform').forEach(el=>{
+  el.addEventListener('mousemove',e=>{
+    const r=el.getBoundingClientRect();
+    const x=(e.clientX-r.left)/r.width-.5;
+    const y=(e.clientY-r.top)/r.height-.5;
+    el.style.transform=`perspective(900px) rotateX(${-y*9}deg) rotateY(${x*11}deg) translateZ(8px)`;
+  });
+  el.addEventListener('mouseleave',()=>{el.style.transform='';});
+});
+
+/* ════ LAB DISPLAY GLOW ════ */
+const ldisp=document.getElementById('ldisp');
+ldisp.addEventListener('mousemove',e=>{
+  const r=ldisp.getBoundingClientRect();
+  ldisp.style.setProperty('--lx',((e.clientX-r.left)/r.width*100)+'%');
+  ldisp.style.setProperty('--ly',((e.clientY-r.top)/r.height*100)+'%');
+});
+
+/* ════ TREATMENT LAB ════ */
+const txData={
+  rct:{kick:'Pain control pathway',title:'Advanced Root Canal Treatment',body:'Preserve the natural tooth with careful diagnosis, cleaning, shaping, sealing, and a comfort-focused follow-up built around your schedule.',m1:'High',m2:'Low',m3:'1–2',cta:'Book Root Canal Consult →',t:'Root canal treatment',msg:'I want to consult about root canal treatment.'},
+  implant:{kick:'Fixed teeth pathway',title:'Dental Implant Planning',body:'Plan stable, permanent fixed teeth with implant evaluation, bone support review, restoration planning, and long-term maintenance guidance.',m1:'Stable',m2:'Fixed',m3:'2–3',cta:'Book Implant Consult →',t:'Dental implants',msg:'I want to consult about dental implants.'},
+  smile:{kick:'Aesthetic pathway',title:'Smile Design & Whitening',body:'Enhance smile balance with shade planning, whitening options, cosmetic contouring, and a natural-looking result tailored specifically to your face.',m1:'Bright',m2:'Natural',m3:'1–4',cta:'Book Smile Consult →',t:'Smile makeover',msg:'I am interested in smile design or whitening.'},
+  emergency:{kick:'Urgent care pathway',title:'24-Hour Emergency Dentistry',body:'Fast, priority help for severe pain, swelling, broken teeth, lost crowns, bleeding gums, and any dental emergencies that should not wait.',m1:'24/7',m2:'Fast',m3:'Same day',cta:'Request Emergency Visit →',t:'Emergency dental care',msg:'I need urgent dental care immediately.'},
+};
+document.querySelectorAll('.ltab').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.ltab').forEach(b=>b.classList.remove('act'));
+    btn.classList.add('act');
+    const d=txData[btn.dataset.tx];
+    document.getElementById('lkick').textContent=d.kick;
+    document.getElementById('ltitle').textContent=d.title;
+    document.getElementById('lbody').textContent=d.body;
+    document.getElementById('lm1').textContent=d.m1;
+    document.getElementById('lm2').textContent=d.m2;
+    document.getElementById('lm3').textContent=d.m3;
+    document.getElementById('lcta').textContent=d.cta;
+    document.querySelector('select[name="treatment"]').value=d.t;
+    document.querySelector('textarea[name="message"]').value=d.msg;
+  });
+});
+
+/* ════ SMILE SLIDER ════ */
+const ssl=document.getElementById('sslider'),sba=document.querySelector('.sba'),sdiv=document.getElementById('sdiv');
+function setSmile(v){
+  const pct=v+'%';
+  document.documentElement.style.setProperty('--split',pct);
+  ssl.style.background=`linear-gradient(90deg,var(--teal) 0%,var(--teal) ${pct},rgba(255,255,255,.08) ${pct})`;
+}
+ssl.addEventListener('input',()=>setSmile(ssl.value));
+setSmile(ssl.value);
+
+/* Drag on smile frame */
+const sf=document.getElementById('sframe');
+let drag=false;
+sf.addEventListener('mousedown',()=>drag=true);
+sf.addEventListener('touchstart',()=>drag=true,{passive:true});
+document.addEventListener('mouseup',()=>drag=false);
+document.addEventListener('touchend',()=>drag=false);
+document.addEventListener('mousemove',e=>{
+  if(!drag)return;
+  const r=sf.getBoundingClientRect();
+  const p=Math.min(Math.max(((e.clientX-r.left)/r.width)*100,5),95);
+  ssl.value=p;setSmile(p);
+});
+document.addEventListener('touchmove',e=>{
+  if(!drag)return;
+  const r=sf.getBoundingClientRect();
+  const p=Math.min(Math.max(((e.touches[0].clientX-r.left)/r.width)*100,5),95);
+  ssl.value=p;setSmile(p);
+},{passive:true});
+
+/* ════ AI CHAT ════ */
+const chatR={
+  pain:{u:'I have severe tooth pain. Is it urgent?',b:'Yes — severe or throbbing pain often signals deep decay or infection. Since the clinic is open 24 hours, book an emergency visit today. Untreated infections can spread quickly.'},
+  implant:{u:"I'm interested in dental implants.",b:"Great choice. Implants are the gold standard for replacing missing teeth. Dr. Tarun offers a full implant consultation including bone density review and restoration planning. Shall I pre-fill the booking form?"},
+  whitening:{u:'Can I get my teeth professionally whitened?',b:'Yes! In-clinic professional whitening gives visibly brighter results in a single session — far more effective than over-the-counter options and tailored to your natural shade.'},
+  kids:{u:'My child needs a dentist. Is it child-friendly?',b:'Absolutely. The clinic specialises in pediatric dentistry with a comfort-first approach — gentle techniques, child-friendly pacing, and a calm, ing environment that puts kids at ease.'},
+  rct:{u:'I might need a root canal. Is it painful?',b:"Modern RCT is far more comfortable than people expect. Dr. Tarun's painless technique approach means most patients are genuinely surprised by how easy and straightforward the procedure feels."},
+  emergency:{u:'I have a dental emergency right now.',b:'Call the clinic immediately — open 24 hours. For severe pain, swelling, a broken tooth, or any dental trauma, come in right away. Emergency cases receive priority attention.'},
+};
+const cmsgs=document.getElementById('cmsgs');
+let busy=false;
+document.querySelectorAll('.cchip').forEach(chip=>{
+  chip.addEventListener('click',()=>{
+    if(busy)return;busy=true;
+    const d=chatR[chip.dataset.q];
+    const uEl=document.createElement('div');
+    uEl.className='cmsg u';uEl.textContent=d.u;
+    cmsgs.appendChild(uEl);
+    const tEl=document.createElement('div');
+    tEl.className='ctyping';
+    tEl.innerHTML='<div class="tdot"></div><div class="tdot"></div><div class="tdot"></div>';
+    cmsgs.appendChild(tEl);
+    cmsgs.scrollTop=9999;
+    setTimeout(()=>{
+      tEl.remove();
+      const bEl=document.createElement('div');
+      bEl.className='cmsg b';bEl.textContent=d.b;
+      cmsgs.appendChild(bEl);
+      cmsgs.scrollTop=9999;
+      busy=false;
+    },1500);
+    const sel=document.querySelector('select[name="treatment"]');
+    const msg=document.querySelector('textarea[name="message"]');
+    const q=chip.dataset.q;
+    if(q==='pain'){sel.value='Emergency dental care';msg.value='I have tooth pain and need the earliest visit.'}
+    if(q==='implant'){sel.value='Dental implants';msg.value='I am interested in a dental implant consultation.'}
+    if(q==='whitening'){sel.value='Teeth whitening';msg.value='I am interested in professional teeth whitening.'}
+    if(q==='kids'){sel.value='Pediatric dentistry';msg.value='My child needs a dental checkup or treatment.'}
+    if(q==='rct'){sel.value='Root canal treatment';msg.value='I may need root canal treatment — consultation needed.'}
+    if(q==='emergency'){sel.value='Emergency dental care';msg.value='I need urgent dental care as soon as possible.'}
+  });
+});
+
+/* ════ FORM ════ */
+document.getElementById('bform').addEventListener('submit',e=>{
+  e.preventDefault();
+  const data=Object.fromEntries(new FormData(e.target));
+  const all=JSON.parse(localStorage.getItem('sdReqs')||'[]');
+  all.push({...data,at:new Date().toISOString()});
+  localStorage.setItem('sdReqs',JSON.stringify(all));
+  e.target.reset();
+  const s=document.getElementById('fstatus');
+  s.textContent='\u2713 Visit request saved! Connect this form to WhatsApp or a clinic backend before launch.';
+  s.classList.add('show');
+  setTimeout(()=>s.classList.remove('show'),5500);
+});
+
+/* ════ MAGNETIC BUTTONS ════ */
+document.querySelectorAll('.btn-t,.btn-r').forEach(btn=>{
+  btn.addEventListener('mousemove',e=>{
+    const r=btn.getBoundingClientRect();
+    const x=(e.clientX-r.left-r.width/2)*.28;
+    const y=(e.clientY-r.top-r.height/2)*.28;
+    btn.style.transform=`translate(${x}px,${y}px) translateY(-2px)`;
+  });
+  btn.addEventListener('mouseleave',()=>{btn.style.transform='';});
+});
+
+</script>
+</body>
+</html>
